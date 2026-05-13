@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=3 uid="uid://buw7cgn5ym8e2"]
+
+[ext_resource type="Script" path="res://player2d.gd" id="1_sdhld"]
+[ext_resource type="Texture2D" uid="uid://xjn4yt7nrqtc" path="res://crk-cake-cookie.png" id="2_y2xwm"]
+[ext_resource type="Script" path="res://player_input2d.gd" id="3_4j4nt"]
+[ext_resource type="Script" path="res://camera_2d.gd" id="3_5aj4q"]
+[ext_resource type="Texture2D" uid="uid://fabdysgqwwtf" path="res://ezgif-split/frame_00_delay-0.1s.png" id="5_u5754"]
+[ext_resource type="Texture2D" uid="uid://b6krxvb8pnpqd" path="res://ezgif-split/frame_01_delay-0.1s.png" id="6_4b6ow"]
+[ext_resource type="Texture2D" uid="uid://j6dn633ull3d" path="res://ezgif-split/frame_02_delay-0.1s.png" id="7_aedd4"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4hkxe"]
+properties/0/path = NodePath(".:player")
+properties/0/spawn = true
+properties/0/replication_mode = 0
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qf43e"]
+properties/0/path = NodePath(".:direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bnj1x"]
+radius = 51.0
+height = 130.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xj55u"]
+radius = 5.0
+height = 52.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_goml3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_u5754")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4b6ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_aedd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4b6ow")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+z_index = 1
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_sdhld")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y2xwm")
+offset = Vector2(0, -144)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -50)
+script = ExtResource("3_5aj4q")
+
+[node name="ServerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_4hkxe")
+
+[node name="PlayerInput" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath(".")
+replication_config = SubResource("SceneReplicationConfig_qf43e")
+script = ExtResource("3_4j4nt")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -65)
+shape = SubResource("CapsuleShape2D_bnj1x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_xj55u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
+position = Vector2(-4, -59)
+scale = Vector2(0.390625, 0.448148)
+sprite_frames = SubResource("SpriteFrames_goml3")
+frame = 2
+frame_progress = 0.652651

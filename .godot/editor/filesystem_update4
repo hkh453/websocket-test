@@ -1,0 +1,6 @@
+res://multiplayer.tscn
+res://player.tscn
+res://level.tscn
+res://player2d.tscn
+res://player_input2d.gd
+res://player2d.gd
